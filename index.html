@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="课堂随机点名器：基于原生 JavaScript 的课堂互动小工具，支持随机抽取、不重复点名、名单导入和本地保存。">
+  <meta name="theme-color" content="#2563eb">
+  <title>课堂随机点名器</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 背景装饰 -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="bg-decor__grid"></span>
+  </div>
+
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="课堂随机点名器首页">
+        <span class="brand__mark" aria-hidden="true">点</span>
+        <span class="brand__text">
+          <strong>课堂随机点名器</strong>
+          <small>CLASS ROLL CALL</small>
+        </span>
+      </a>
+      <button class="btn btn--ghost topbar__manage" id="openDrawerBtn" type="button">
+        名单管理
+        <span class="badge" id="rosterCountBadge">24</span>
+      </button>
+    </header>
+
+    <section class="stage-card" id="stageCard" aria-labelledby="stageName">
+      <div class="stage-head">
+        <span class="pill" id="roundLabel">第 1 轮</span>
+        <label class="switch" for="noRepeatToggle">
+          <input type="checkbox" id="noRepeatToggle" checked>
+          <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+          <span class="switch__text">不重复抽取</span>
+        </label>
+      </div>
+
+      <div class="stage" id="stage">
+        <p class="stage__hint" id="stageHint">点击下方按钮，开始随机点名</p>
+        <p class="stage__name" id="stageName" aria-live="polite">准备好了吗？</p>
+        <p class="stage__sub" id="stageSub">从名单中随机抽取一位同学</p>
+      </div>
+
+      <div class="progress" id="progressWrap">
+        <div class="progress__meta">
+          <span>本轮进度</span>
+          <span><strong id="drawnCount">0</strong> / <span id="totalCount">24</span> 人</span>
+        </div>
+        <div class="progress__bar" id="progressBar" role="progressbar" aria-label="本轮抽取进度" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0">
+          <span class="progress__fill" id="progressFill"></span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn--primary btn--draw" id="drawBtn" type="button">
+          <span class="btn__icon" aria-hidden="true">✦</span>
+          <span id="drawBtnText">开始点名</span>
+        </button>
+        <button class="btn btn--ghost" id="resetBtn" type="button">重置本轮</button>
+      </div>
+
+      <p class="shortcut-hint">按 <kbd>空格</kbd> 也可以开始抽取</p>
+
+      <div class="history" id="historyWrap" hidden>
+        <span class="history__label">最近抽到</span>
+        <div class="history__list" id="historyList"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>软件工程专业导论 · 课堂互动小工具</span>
+      <span>数据保存在本机浏览器</span>
+    </footer>
+  </main>
+
+  <!-- 名单管理抽屉 -->
+  <div class="drawer-mask" id="drawerMask" hidden></div>
+  <aside class="drawer" id="rosterDrawer" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer__head">
+      <div>
+        <h2 id="drawerTitle">名单管理</h2>
+        <p>所有修改自动保存在本机浏览器</p>
+      </div>
+      <button class="icon-btn" id="closeDrawerBtn" type="button" aria-label="关闭名单管理">✕</button>
+    </div>
+
+    <div class="drawer__body">
+      <section class="panel">
+        <div class="panel__title">
+          <span>当前名单</span>
+          <span class="count-chip" id="drawerCount">24 人</span>
+        </div>
+        <div class="chips" id="rosterList"></div>
+        <div class="add-row">
+          <input id="addNameInput" type="text" maxlength="20" placeholder="输入姓名，回车添加" autocomplete="off">
+          <button class="btn btn--small btn--primary" id="addNameBtn" type="button">添加</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__title">
+          <span>批量导入</span>
+          <span class="count-chip">将替换当前名单</span>
+        </div>
+        <textarea id="importTextarea" rows="5" placeholder="每行一个姓名，也可以用逗号、顿号分隔&#10;例如：张三&#10;李四"></textarea>
+        <div class="panel__actions">
+          <button class="btn btn--small btn--primary" id="importBtn" type="button">导入名单</button>
+          <button class="btn btn--small btn--ghost" id="sampleBtn" type="button">恢复示例名单</button>
+          <button class="btn btn--small btn--danger" id="clearBtn" type="button">清空名单</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="drawer__foot">
+      <button class="btn btn--primary btn--block" id="doneBtn" type="button">完成</button>
+    </div>
+  </aside>
+
+  <canvas class="confetti" id="confettiCanvas" aria-hidden="true"></canvas>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
