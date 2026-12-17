@@ -3,8 +3,13 @@
 一个用 **原生 HTML + CSS + JavaScript** 编写的单页课堂互动小工具：点击按钮即可随机抽取一位同学，支持不重复点名、名单管理、历史记录和本地保存，并已适配手机屏幕。
 
 - 无需框架、无需构建、无第三方依赖
-- 打开即用，部署到 Vercel 后得到一个 HTTPS 公网链接
+- 打开即用，已部署到 GitHub Pages，获得 HTTPS 公网链接
 - 数据保存在浏览器的 `localStorage` 中，刷新页面不会丢失
+
+## 在线访问
+
+- 在线演示：<https://wyj22-long.github.io/-/>
+- 代码仓库：<https://github.com/wyj22-long/->
 
 ## 功能一览
 
@@ -47,32 +52,15 @@ python -m http.server 8000
 
 也可以使用 VS Code 的 Live Server 插件，直接点击右下角“Go Live”。
 
-## 部署到 Vercel
+## 部署到 GitHub Pages
 
-### 方法一：GitHub + Vercel（推荐，适合课堂答辩）
+项目已部署到 GitHub Pages，操作步骤如下：
 
-1. 注册/登录 [GitHub](https://github.com)，新建一个公开仓库，例如 `class-roll-call`。
-2. 在仓库页面点击 **Add file → Upload files**，把本项目的 `index.html`、`css/`、`js/`、`assets/`、`README.md` 上传并提交（要让 `index.html` 位于仓库根目录）。
-3. 注册/登录 [Vercel](https://vercel.com)，在控制台点击 **Add New → Project**。
-4. 选择刚才的 GitHub 仓库并点击 **Import**。
-5. 配置保持默认即可：
-   - Framework Preset：`Other`
-   - Root Directory：`./`
-   - Build Command / Output Directory：留空（这是纯静态站点，不需要构建）
-6. 点击 **Deploy**，等待几十秒后即可得到形如 `https://class-roll-call-xxx.vercel.app` 的公网地址。
-
-之后每次向 GitHub 仓库提交修改，Vercel 都会自动重新部署。
-
-### 方法二：Vercel CLI（适合已经安装 Node.js 的同学）
-
-```bash
-npm install -g vercel
-cd class-roll-call
-vercel login
-vercel --prod
-```
-
-按提示确认项目名称和目录即可，部署完成后终端会输出公网地址。
+1. 在 GitHub 新建公开仓库（本项目实际使用的仓库是 `wyj22-long/-`），把 `index.html`、`css/`、`js/`、`assets/`、`README.md` 推送到 `main` 分支根目录。
+2. 打开仓库的 **Settings → Pages**。
+3. 在 **Build and deployment** 中把 Source 选为 **Deploy from a branch**，Branch 选择 `main`，目录选择 `/ (root)`，点击 **Save**。
+4. 等待 **Actions** 中的 `pages build and deployment` 工作流完成，Pages 设置页会显示 “Your site is live at ...”。
+5. 之后每次对 `main` 分支的 push 都会自动重新构建和部署。
 
 ### 部署后检查
 
@@ -80,7 +68,8 @@ vercel --prod
 - 用手机访问同一个链接，确认布局正常。
 - 把公网链接记下来，填入答辩 PPT 和实验报告。
 
-> 提示：部署平台账号需要由本人注册；本项目不需要服务器、数据库，也不需要填写环境变量。
+> 提示：GitHub Pages 不需要服务器、数据库，也不需要填写构建命令或环境变量。
+> 如果后续想改用 Vercel，可以在完成 Vercel 手机验证后，在 Vercel 控制台导入本仓库并部署，项目本身是纯静态站点，无需额外配置。
 
 ## 核心实现说明（答辩可用）
 
@@ -141,4 +130,4 @@ vercel --prod
 
 - 数据只保存在当前浏览器中，换电脑或清除浏览器数据后不会保留。
 - 不支持多班级、多设备实时同步；如需这些能力，可以后续接入云数据库。
-- 部署在 Vercel 上时，中国大陆部分网络访问可能不稳定；如遇访问慢，可以临时切换网络或在答辩时使用本地页面兜底。
+- 使用 GitHub Pages 时，中国大陆部分网络访问可能不稳定；如遇访问慢，可以临时切换网络或在答辩时使用本地页面兜底。
